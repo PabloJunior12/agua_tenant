@@ -1231,6 +1231,7 @@ class Invoice(models.Model):
         ('debt', 'Servicio de Agua'),
         ('concept', 'Cargo por Concepto'),
         ('fractionate', 'Cuota de Fraccionamiento'),
+        ("mixed", "Pago combinado"),
     )
 
     name_optional = models.CharField(max_length=200, blank=True, null=True)

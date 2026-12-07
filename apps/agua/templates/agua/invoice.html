@@ -18,6 +18,7 @@
             margin: 0;
             padding: 0;
         }
+
         .header {
             text-align: center;
         }
@@ -55,8 +56,10 @@
             margin-top: 5px;
         }
 
-        .table th, .table td {
-            padding: 1px 0; /* Menos padding */
+        .table th,
+        .table td {
+            padding: 1px 0;
+            /* Menos padding */
         }
 
         .table th {
@@ -113,9 +116,9 @@
         <div class="header">
 
             {% if company_logo %}
-                <img src="{{ company_logo }}" class="logo" alt="Logo">
+            <img src="{{ company_logo }}" class="logo" alt="Logo">
             {% else %}
-                <p>No hay logo disponible</p>
+            <p>No hay logo disponible</p>
             {% endif %}
 
             <div class="company-info">
@@ -128,11 +131,11 @@
 
         <!-- Datos de factura -->
         <div class="invoice-info">
-            <p><strong>Nº Recibo:</strong> {{ invoice.code }} 
+            <p><strong>Nº Recibo:</strong> {{ invoice.code }}
 
-             {% if invoice.number_reference %}
-             - {{ invoice.number_reference }}
-             {% endif %}
+                {% if invoice.number_reference %}
+                - {{ invoice.number_reference }}
+                {% endif %}
 
             </p>
             <p><strong>Fecha:</strong> {{ invoice.date|date:"d/m/Y" }}</p>
@@ -143,66 +146,35 @@
         <!-- Datos del cliente -->
         <div class="customer-info">
             {% if invoice.customer.codigo == "00000" %}
-                <!-- Si es un pagador externo -->
-                <p><strong>Cliente:</strong> {{ invoice.name_optional|default:"(Sin nombre)" }}</p>
-                <p><strong>Documento:</strong> {{ invoice.number_optional|default:"(Sin documento)" }}</p>
+            <!-- Si es un pagador externo -->
+            <p><strong>Cliente:</strong> {{ invoice.name_optional|default:"(Sin nombre)" }}</p>
+            <p><strong>Documento:</strong> {{ invoice.number_optional|default:"(Sin documento)" }}</p>
             {% else %}
-                <!-- Si es un cliente registrado -->
-                <p><strong>Codigo:</strong> {{ invoice.customer.codigo }}</p>
-                <p><strong>Cliente:</strong> {{ invoice.customer.full_name }}</p>
-                <p><strong>Dirección:</strong> {{ invoice.customer.address|default:"(Sin dirección)" }}</p>
-                <p><strong>Documento:</strong> {{ invoice.customer.number|default:"(Sin documento)" }}</p>
+            <!-- Si es un cliente registrado -->
+            <p><strong>Codigo:</strong> {{ invoice.customer.codigo }}</p>
+            <p><strong>Cliente:</strong> {{ invoice.customer.full_name }}</p>
+            <p><strong>Dirección:</strong> {{ invoice.customer.address|default:"(Sin dirección)" }}</p>
+            <p><strong>Documento:</strong> {{ invoice.customer.number|default:"(Sin documento)" }}</p>
             {% endif %}
         </div>
 
         <hr>
 
-        <!-- Detalle de pagos -->
-         {% if payments %}
+        {% if ticket_items %}
         <table class="table">
             <thead>
                 <tr>
                     <th style="width: 5%;">#</th>
                     <th style="width: 70%;">Detalle</th>
-                    <th style="width: 20%; text-align: right;">Total (S/)</th>
+                    <th style="width: 25%; text-align: right;">Total (S/)</th>
                 </tr>
             </thead>
             <tbody>
-                {% for item in payments %}
+                {% for item in ticket_items %}
                 <tr>
                     <td>{{ forloop.counter }}</td>
-                    <td>
-                        {{ service_label }} -
-                        {{ item.debt.period|date:"M Y"|capfirst }}
-                    </td>
-                    <td style="text-align:right;">
-                        {% if invoice.status == "cancelled" %}
-                        0.00
-                        {% else %}
-                       {{ item.total|stringformat:".2f" }}
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% endif %}
-
-        {% if concepts %}
-        <table class="table">
-            <thead>
-                <tr>
-                    <th style="width: 20%;">Codigo</th>
-                    <th style="width: 50%;">Concepto</th>
-                    <th style="width: 30%; text-align:right;">Total (S/)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in concepts %}
-                <tr>
-                    <td>{{ item.concept.code }}</td>
-                    <td>{{ item.concept.name }}</td>
-                    <td style="text-align:right;">
+                    <td>{{ item.description }}</td>
+                    <td style="text-align: right;">
                         {% if invoice.status == "cancelled" %}
                         0.00
                         {% else %}
@@ -215,38 +187,6 @@
         </table>
         {% endif %}
 
-        {% if installments %}
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Cuota</th>
-                    <th>Ref.</th>
-                    <th style="text-align:right;">Total (S/)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in installments %}
-                <tr>
-                    <td>
-                        Cuota {{ item.installment.number }}
-                    </td>
-
-                    <td>
-                        Ref. #{{ item.installment.refinancing.id }}
-                    </td>
-
-                    <td style="text-align:right;">
-                        {% if invoice.status == "cancelled" %}
-                        0.00
-                        {% else %}
-                        {{ item.total|stringformat:".2f" }}
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% endif %}
 
         <!-- Total -->
         <div class="total-box">
@@ -267,7 +207,7 @@
             <p>Gracias por su pago</p>
             <p>Este documento es válido como comprobante</p>
         </div>
-        
+
     </div>
 </body>
 

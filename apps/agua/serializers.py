@@ -6,16 +6,16 @@ from .models import Customer, CategoryZone, RefinancingInstallment, CategoryZone
 from .utils import next_month_date, get_reading_status
 from django.db import transaction
 from django.db.models import Sum
-from decimal import Decimal
+
 from rest_framework.exceptions import ValidationError
 from django.contrib.auth import get_user_model
 
+from decimal import Decimal, ROUND_HALF_UP
 import os
 import logging
 import traceback
 
 logger = logging.getLogger(__name__)
-
 
 User = get_user_model()
 
@@ -608,76 +608,130 @@ class InvoiceInstallmentSerializer(serializers.ModelSerializer):
             'total': {'required': False} 
         }
 
-
-
 class InvoiceSerializer(serializers.ModelSerializer):
-    
+
     customer = serializers.PrimaryKeyRelatedField(
         queryset=Customer.objects.all(),
         required=False,
         allow_null=True
     )
 
-    invoice_concepts = InvoiceConceptSerializer(many=True, required=False)
-    invoice_debts = InvoiceDebtSerializer(many=True)
-    invoice_payments = InvoicePaymentSerializer(many=True)
-    invoice_installments = InvoiceInstallmentSerializer(many=True, required=False)
+    invoice_concepts = InvoiceConceptSerializer(
+        many=True,
+        required=False
+    )
+
+    invoice_debts = InvoiceDebtSerializer(
+        many=True,
+        required=False
+    )
+
+    invoice_payments = InvoicePaymentSerializer(
+        many=True,
+        required=False
+    )
+
+    invoice_installments = InvoiceInstallmentSerializer(
+        many=True,
+        required=False
+    )
 
     class Meta:
-        
         model = Invoice
-        fields = '__all__'
-        read_only_fields = ['user_id']
+        fields = "__all__"
+        read_only_fields = ["user_id"]
 
     def to_representation(self, instance):
-
         data = super().to_representation(instance)
 
-        # Agregar toda la data del cliente usando CustomerSerializer
-        data['customer'] = CustomerSerializer(instance.customer).data
-        data['reference_display'] = instance.get_reference_display()
+        if instance.customer:
+            data["customer"] = CustomerSerializer(instance.customer).data
+
+        data["reference_display"] = instance.get_reference_display()
 
         return data
 
     def create(self, validated_data):
-
-
-       try:
-   
         request = self.context.get("request")
-        user = request.user
+
+        if request is None:
+            raise serializers.ValidationError({
+                "error": "No se encontró la solicitud para registrar el usuario."
+            })
 
         debts_data = validated_data.pop("invoice_debts", [])
         concepts_data = validated_data.pop("invoice_concepts", [])
         payments_data = validated_data.pop("invoice_payments", [])
         installments_data = validated_data.pop("invoice_installments", [])
 
-        # asignar user_id automáticamente
-        validated_data["user_id"] = user.pk
+        if not debts_data and not concepts_data and not installments_data:
+            raise serializers.ValidationError({
+                "error": "Debe incluir deudas, cuotas o conceptos para registrar la factura."
+            })
 
-        # 1. Si no se envió cliente (por ser pagador externo)
+        categories = []
+
+        if debts_data:
+            categories.append("debt")
+
+        if concepts_data:
+            categories.append("concept")
+
+        if installments_data:
+            categories.append("fractionate")
+
+        if not categories:
+            raise serializers.ValidationError({
+                "error": "Debe incluir deudas, cuotas o conceptos para registrar la factura."
+            })
+
+        validated_data["reference"] = (
+            categories[0] if len(categories) == 1 else "mixed"
+        )
+
+        if not payments_data:
+            raise serializers.ValidationError({
+                "invoice_payments": "Debe incluir al menos un pago."
+            })
+
+        validated_data["user_id"] = request.user.pk
+
+        # Si no se envió cliente, se usa el cliente genérico.
         if not validated_data.get("customer"):
             try:
-                default_customer = Customer.objects.get(codigo="00000")  # o "000000"
+                validated_data["customer"] = Customer.objects.get(
+                    codigo="00000"
+                )
             except Customer.DoesNotExist:
                 raise serializers.ValidationError({
                     "error": "No existe el cliente genérico con código '00000'."
                 })
-            validated_data["customer"] = default_customer
 
-        with transaction.atomic():
-            invoice = Invoice.objects.create(**validated_data)
-            total = 0
+        try:
+            with transaction.atomic():
+                invoice = Invoice.objects.create(**validated_data)
+                total = Decimal("0.00")
 
-            # --- CASO 1: COBRO DE DEUDAS ---
-            if debts_data:
-
-                selected_debts = [item["debt"] for item in debts_data]
-                selected_debts = sorted(selected_debts, key=lambda d: d.period)
+                # Registrar todas las deudas seleccionadas.
+                selected_debts = [
+                    item["debt"] for item in debts_data
+                ]
+                selected_debts.sort(key=lambda debt: debt.period)
 
                 for item in debts_data:
                     debt = item["debt"]
-                    InvoiceDebt.objects.create(invoice=invoice, debt=debt, total=debt.amount)
+
+                    if debt.paid:
+                        raise serializers.ValidationError({
+                            "error": f"La deuda {debt.id} ya está pagada."
+                        })
+
+                    InvoiceDebt.objects.create(
+                        invoice=invoice,
+                        debt=debt,
+                        total=debt.amount
+                    )
+
                     debt.paid = True
                     debt.save()
 
@@ -685,16 +739,14 @@ class InvoiceSerializer(serializers.ModelSerializer):
                         debt.reading.paid = True
                         debt.reading.save(skip_process=True)
 
-                    total += debt.amount
+                    total += Decimal(str(debt.amount))
 
-            # --- CASO 2: PAGO DE CONCEPTOS ---
-            elif concepts_data:
+                # Registrar todos los conceptos seleccionados.
                 for item in concepts_data:
-
-                    print(item)
-                    # ahora concept es un PrimaryKeyRelatedField (solo el id)
                     concept = item["concept"]
-                    total_concept = item.get("total", 0)
+                    total_concept = Decimal(
+                        str(item.get("total", "0.00"))
+                    )
                     description = item.get("description")
                     service_charge_id = item.get("service_charge_id")
 
@@ -705,38 +757,26 @@ class InvoiceSerializer(serializers.ModelSerializer):
                         total=total_concept
                     )
 
-                    """
-                    =========================================
-                    SERVICE CHARGE
-                    =========================================
-                    """
-
                     if service_charge_id:
-
                         service_charge = ServiceCharge.objects.filter(
-                            id=service_charge_id
+                            id=service_charge_id,
+                            status="pending"
                         ).first()
-                   
+
                         if service_charge:
-
                             service_charge.status = "paid"
-
                             service_charge.invoice = invoice
-
                             service_charge.save()
 
                     total += total_concept
 
-            # --- CASO 3: PAGO DE CUOTAS ---
-            elif installments_data:
-
+                # Registrar todas las cuotas seleccionadas.
                 for item in installments_data:
-
                     cuota = item["installment"]
 
                     if cuota.paid:
                         raise serializers.ValidationError({
-                            "error": f"La cuota {cuota.id} ya está pagada"
+                            "error": f"La cuota {cuota.id} ya está pagada."
                         })
 
                     InvoiceInstallment.objects.create(
@@ -748,105 +788,125 @@ class InvoiceSerializer(serializers.ModelSerializer):
                     cuota.paid = True
                     cuota.save()
 
-                    # 🔥 verificar si ya se completó la refinanciación
-                    ref = cuota.refinancing
+                    refinancing = cuota.refinancing
 
-                    if not ref.installment_details.filter(paid=False).exists():
-                        ref.paid = True
-                        ref.save()
+                    if not refinancing.installment_details.filter(
+                        paid=False
+                    ).exists():
+                        refinancing.paid = True
+                        refinancing.save()
 
-                    total += cuota.total_amount
+                    total += Decimal(str(cuota.total_amount))
 
-            else:
-                raise serializers.ValidationError({
-                    "error": "Debe incluir deudas, cuotas o conceptos para registrar la factura."
-                })
+                # Registrar los pagos y comprobar que cubran el total.
+                payments_total = Decimal("0.00")
+                created_payments = []
 
+                for item in payments_data:
+                    payment_total = Decimal(str(item["total"]))
 
-            # --- REGISTRAR PAGOS ---
-            payments_total = 0
-            for index, item in enumerate(payments_data):
-                payment = InvoicePayment.objects.create(
-                    invoice=invoice,
-                    method=item["method"],
-                    total=item["total"],
-                    reference=item.get("reference"),
-                    cashbox=item["cashbox"]
+                    payment = InvoicePayment.objects.create(
+                        invoice=invoice,
+                        method=item["method"],
+                        total=payment_total,
+                        reference=item.get("reference"),
+                        cashbox=item["cashbox"]
+                    )
+
+                    created_payments.append((payment, item))
+                    payments_total += payment_total
+
+                payments_total = payments_total.quantize(
+                    Decimal("0.01"),
+                    rounding=ROUND_HALF_UP
+                )
+                total = total.quantize(
+                    Decimal("0.01"),
+                    rounding=ROUND_HALF_UP
                 )
 
-               # SOLO EL PRIMER PAYMENT CREA LOS MOVIMIENTOS
-                if index == 0:
+                if payments_total != total:
+                    raise serializers.ValidationError({
+                        "payments": (
+                            f"Los pagos ({payments_total}) no cuadran "
+                            f"con el total ({total})."
+                        )
+                    })
 
-                 if debts_data:
-                    for inv_debt in invoice.invoice_debts.all():
-                        for detail in inv_debt.debt.details.all():
-                            CashMovement.objects.create(
-                                cashbox=item["cashbox"],
-                                concept=detail.concept,
-                                method=item["method"],
-                                total=detail.amount,
-                                reference=item.get("reference"),
-                                invoice_payment=payment
+                # Se conserva el comportamiento de tu código: los movimientos
+                # de caja se asocian al primer pago registrado.
+                payment, payment_data = created_payments[0]
+
+                # Movimientos por detalles de cada deuda.
+                for invoice_debt in invoice.invoice_debts.all():
+                    for detail in invoice_debt.debt.details.all():
+                        CashMovement.objects.create(
+                            cashbox=payment_data["cashbox"],
+                            concept=detail.concept,
+                            method=payment_data["method"],
+                            total=detail.amount,
+                            reference=payment_data.get("reference"),
+                            invoice_payment=payment
+                        )
+
+                # Movimientos por cada concepto pagado.
+                for invoice_concept in invoice.invoice_concepts.all():
+                    CashMovement.objects.create(
+                        cashbox=payment_data["cashbox"],
+                        concept=invoice_concept.concept,
+                        method=payment_data["method"],
+                        total=invoice_concept.total,
+                        reference=payment_data.get("reference"),
+                        invoice_payment=payment
+                    )
+
+                # Movimientos por cuotas.
+                if invoice.invoice_installments.exists():
+                    installment_concept = CashConcept.objects.filter(
+                        system_key="price_installment"
+                    ).first()
+
+                    if not installment_concept:
+                        raise serializers.ValidationError({
+                            "error": (
+                                "No existe el concepto de caja "
+                                "'price_installment'."
                             )
+                        })
 
-                 elif concepts_data:
-                    for inv_concept in invoice.invoice_concepts.all():
+                    for invoice_installment in (
+                        invoice.invoice_installments.all()
+                    ):
                         CashMovement.objects.create(
-                            cashbox=item["cashbox"],
-                            concept=inv_concept.concept,
-                            method=item["method"],
-                            total=inv_concept.total,
-                            reference=item.get("reference"),
+                            cashbox=payment_data["cashbox"],
+                            concept=installment_concept,
+                            method=payment_data["method"],
+                            total=invoice_installment.total,
+                            reference=payment_data.get("reference"),
                             invoice_payment=payment
                         )
 
-                 elif installments_data:
+                invoice.total = total
+                invoice.save()
 
-                    for inv_inst in invoice.invoice_installments.all():
+                return invoice
 
-                        # puedes usar un concepto especial
-                        concept = CashConcept.objects.get(system_key="price_installment")
-
-                        CashMovement.objects.create(
-                            cashbox=item["cashbox"],
-                            concept=concept,
-                            method=item["method"],
-                            total=inv_inst.total,
-                            reference=item.get("reference"),
-                            invoice_payment=payment
-                        )
-
-                payments_total += item["total"]
-
-            if round(payments_total, 2) != round(total, 2):
-                raise serializers.ValidationError({
-                    "payments": f"Los pagos ({payments_total}) no cuadran con el total ({total})"
-                })
-
-            invoice.total = total
-            invoice.save()
-
-        return invoice
-
-       except serializers.ValidationError:
-            # Los errores de validación se envían tal cual
+        except serializers.ValidationError:
             raise
 
-  
-       except Exception as e:
+        except Exception as error:
+            logger.exception("Error registrando factura")
 
-        tb = traceback.extract_tb(e.__traceback__)
-        last = tb[-1]  # Última línea donde ocurrió el error
+            traceback_info = traceback.extract_tb(error.__traceback__)
+            last_frame = traceback_info[-1] if traceback_info else None
 
-        logger.exception("Error registrando factura")
-
-        raise serializers.ValidationError({
-            "error": str(e),
-            "type": e.__class__.__name__,
-            "file": last.filename,
-            "line": last.lineno,
-            "function": last.name,
-        })
+            raise serializers.ValidationError({
+                "error": str(error),
+                "type": error.__class__.__name__,
+                "file": last_frame.filename if last_frame else None,
+                "line": last_frame.lineno if last_frame else None,
+                "function": last_frame.name if last_frame else None,
+            })
         
 class InvoiceAutoSerializer(serializers.Serializer):
     

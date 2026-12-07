@@ -4827,17 +4827,11 @@ class InvoiceViewSet(TenantSafeMixin, viewsets.ModelViewSet):
 
         invoice = get_object_or_404(Invoice, id=pk)
 
-        payments_debts = invoice.invoice_debts.select_related(
-            'debt'
-        ).order_by('debt__period')
+        payments_debts = invoice.invoice_debts.select_related('debt').order_by('debt__period')
 
-        payments_concepts = invoice.invoice_concepts.select_related(
-            'concept'
-        ).order_by('concept__code')
+        payments_concepts = invoice.invoice_concepts.select_related('concept').order_by('concept__code')
 
-        payments_installments = invoice.invoice_installments.select_related(
-            'installment__refinancing'
-        ).order_by('installment__number')
+        payments_installments = invoice.invoice_installments.select_related('installment__refinancing').order_by('installment__number')
 
         company = Company.objects.first()
 
@@ -4847,14 +4841,14 @@ class InvoiceViewSet(TenantSafeMixin, viewsets.ModelViewSet):
         if request.tenant.schema_name == "chilca":
 
             billing_labels = {
-                'both': 'Serv. Agua y Desagüe',
-                'water': 'Serv. Agua',
-                'sewer': 'Serv. Desagüe',
+                    'both': 'Serv. Agua y Desagüe',
+                    'water': 'Serv. Agua',
+                    'sewer': 'Serv. Desagüe',
             }
 
             service_label = billing_labels.get(
-                billing_type,
-                'Servicio'
+                    billing_type,
+                    'Servicio'
             )
 
         else:
@@ -4864,26 +4858,56 @@ class InvoiceViewSet(TenantSafeMixin, viewsets.ModelViewSet):
         logo_path = None
 
         if company and company.ruc:
+
             logo_path = request.build_absolute_uri(
                 f"/media/{company.ruc}.jpeg"
             )
 
+        ticket_items = []
+
+
+        for item in payments_debts:
+            details = [
+                {
+                    "label": detail.concept.name,
+                    "amount": detail.amount,
+                }
+                for detail in item.debt.details.select_related("concept").all()
+            ]
+
+            ticket_items.append({
+                "description": f"{service_label} - {item.debt.period:%b %Y}",
+                "details": details,
+                "total": item.total,
+            })
+
+        for item in payments_concepts:
+            description = item.concept.name
+            if item.description:
+                description += f" - {item.description}"
+
+            ticket_items.append({
+                "description": description,
+                "details": [{"label": f"Código: {item.concept.code}"}],
+                "total": item.total,
+            })
+
+        for item in payments_installments:
+            cuota = item.installment
+
+            ticket_items.append({
+                "description": f"Fraccionamiento #{cuota.refinancing_id} - Cuota {cuota.number}",
+                "details": [
+                    {"label": f"Vence: {cuota.due_date:%d/%m/%Y}"}
+                ],
+                "total": item.total,
+            })
+                    
         context = {
             "invoice": invoice,
             "customer": invoice.customer,
-            "concepts": payments_concepts,
-            "payments": payments_debts,
-            "installments": payments_installments,
-
+            "ticket_items": ticket_items,
             "service_label": service_label,
-
-            "total_paid": sum(
-                (p.total for p in payments_debts), 0
-            ),
-            "total_paid_concept": sum(
-                (p.total for p in payments_concepts), 0
-            ),
-
             "company_name": company.name if company else "",
             "company_ruc": company.ruc if company else "",
             "company_logo": logo_path,
@@ -4919,29 +4943,87 @@ class InvoiceViewSet(TenantSafeMixin, viewsets.ModelViewSet):
 
         invoice = get_object_or_404(Invoice, id=pk)
 
-        # Usamos la relación inversa para evitar consultas innecesarias
         payments_debts = invoice.invoice_debts.select_related('debt').order_by('debt__period')
+
         payments_concepts = invoice.invoice_concepts.select_related('concept').order_by('concept__code')
+
         payments_installments = invoice.invoice_installments.select_related('installment__refinancing').order_by('installment__number')
 
         company = Company.objects.first()
 
+        # Obtener tipo de facturacion
+        billing_type = invoice.customer.billing_type
 
-        # Ruta al logo según el RUC
+        if request.tenant.schema_name == "chilca":
+
+            billing_labels = {
+                    'both': 'Serv. Agua y Desagüe',
+                    'water': 'Serv. Agua',
+                    'sewer': 'Serv. Desagüe',
+            }
+
+            service_label = billing_labels.get(
+                    billing_type,
+                    'Servicio'
+            )
+
+        else:
+            
+            service_label = 'Pago de Consumo'
+            
         logo_path = None
+
         if company and company.ruc:
-            logo_path = request.build_absolute_uri(f"/media/{company.ruc}.jpeg")
+
+            logo_path = request.build_absolute_uri(
+                f"/media/{company.ruc}.jpeg"
+            )
+
+        ticket_items = []
 
 
+        for item in payments_debts:
+            details = [
+                {
+                    "label": detail.concept.name,
+                    "amount": detail.amount,
+                }
+                for detail in item.debt.details.select_related("concept").all()
+            ]
+
+            ticket_items.append({
+                "description": f"{service_label} - {item.debt.period:%b %Y}",
+                "details": details,
+                "total": item.total,
+            })
+
+        for item in payments_concepts:
+            description = item.concept.name
+            if item.description:
+                description += f" - {item.description}"
+
+            ticket_items.append({
+                "description": description,
+                "details": [{"label": f"Código: {item.concept.code}"}],
+                "total": item.total,
+            })
+
+        for item in payments_installments:
+            cuota = item.installment
+
+            ticket_items.append({
+                "description": f"Fraccionamiento #{cuota.refinancing_id} - Cuota {cuota.number}",
+                "details": [
+                    {"label": f"Vence: {cuota.due_date:%d/%m/%Y}"}
+                ],
+                "total": item.total,
+            })
+                    
         context = {
             "invoice": invoice,
             "customer": invoice.customer,
-            "concepts": payments_concepts,
-            "payments": payments_debts,
-            "installments": payments_installments,  # 👈 NUEVO
-            "total_paid": sum((p.total for p in payments_debts), 0),
-            "total_paid_concept": sum((p.total for p in payments_concepts), 0),
-            # "total_paid_installments": sum((p.total for p in payments_installments), 0),  # 👈 opcional
+            "ticket_items": ticket_items,
+            "service_label": service_label,
             "company_name": company.name if company else "",
             "company_ruc": company.ruc if company else "",
             "company_logo": logo_path,
