@@ -1153,6 +1153,43 @@ class CustomerViewSet(TenantSafeMixin, GlobalPermissionMixin, viewsets.ModelView
             "skipped": skipped
         }, status=status.HTTP_201_CREATED)
 
+    @action(detail=True, methods=['get'],  url_path='contrato-saneamiento')
+    def contrato_saneamiento(self, request, pk=None):
+
+        customer = self.get_object()
+
+        context = {
+            'customer': customer,
+        }
+
+        template = get_template(
+            'customer/contrato_saneamiento.html'
+        )
+
+        html_string = template.render(context)
+
+        pdf_buffer = io.BytesIO()
+
+        HTML(
+            string=html_string,
+            base_url=request.build_absolute_uri()
+        ).write_pdf(pdf_buffer)
+
+        file_name = f"contrato_saneamiento_{customer.pk}.pdf"
+
+        pdf_buffer.seek(0)
+
+        response = HttpResponse(
+            pdf_buffer.read(),
+            content_type="application/pdf"
+        )
+
+        response["Content-Disposition"] = (
+            f'inline; filename="{file_name}"'
+        )
+
+        return response
+
 class CashBoxViewSet(TenantSafeMixin,viewsets.ModelViewSet):
     
     queryset = CashBox.objects.all()

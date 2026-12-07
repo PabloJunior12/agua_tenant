@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contrato de Suministro de Servicios de Saneamiento</title>
+
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 10mm 12mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Courier New", monospace;
+            font-size: 9px;
+            color: #111;
+            margin: 0;
+            background: white;
+        }
+
+        .page {
+            width: 100%;
+            min-height: 277mm;
+            position: relative;
+            page-break-after: always;
+            padding: 0;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            min-height: 32px;
+        }
+
+        .logo {
+            width: 65px;
+            text-align: center;
+            font-size: 8px;
+        }
+
+        .logo-placeholder {
+            border: 1px dashed #aaa;
+            padding: 10px 3px;
+            color: #777;
+        }
+
+        .document-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.2;
+            flex: 1;
+        }
+
+        .page-number {
+            width: 35px;
+            text-align: right;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        td,
+        th {
+            border: 1px solid #333;
+            padding: 3px 4px;
+            vertical-align: top;
+            overflow-wrap: break-word;
+        }
+
+        .field-title {
+            display: block;
+            font-size: 8px;
+            font-weight: bold;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+
+        .field-value {
+            font-size: 9px;
+            min-height: 11px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 9px;
+            text-transform: uppercase;
+            background: #f1f1f1;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .small {
+            font-size: 8px;
+        }
+
+        .tiny {
+            font-size: 7.5px;
+            line-height: 1.15;
+        }
+
+        .check {
+            width: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .signature-area {
+            height: 85px;
+            vertical-align: bottom;
+        }
+
+        .signature-line {
+            border-top: 1px solid #333;
+            text-align: center;
+            padding-top: 4px;
+            font-weight: bold;
+        }
+
+        .clause-table td {
+            padding: 5px;
+        }
+
+        .clause {
+            margin-bottom: 5px;
+            text-align: justify;
+            line-height: 1.22;
+        }
+
+        .clause strong {
+            text-transform: uppercase;
+        }
+
+        .clause p {
+            margin: 3px 0;
+        }
+
+        .list {
+            padding-left: 17px;
+            margin: 3px 0;
+        }
+
+        .list li {
+            margin-bottom: 3px;
+            text-align: justify;
+        }
+
+        .sublist {
+            padding-left: 14px;
+        }
+
+        .date-signature {
+            padding: 10px 5px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .page-three {
+            font-size: 8px;
+        }
+
+        .page-three td {
+            padding: 4px;
+        }
+
+        .obligations-title {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media screen {
+            body {
+                background: #ddd;
+            }
+
+            .page {
+                background: white;
+                width: 210mm;
+                min-height: 297mm;
+                padding: 10mm 12mm;
+                margin: 15px auto;
+                box-shadow: 0 0 5px #999;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                width: 100%;
+                min-height: 0;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+     PAGINA 1: DATOS DEL CONTRATO
+===================================================== -->
+
+    <div class="page">
+
+        <div class="header">
+            <div class="logo">
+                <div class="logo-placeholder">
+                    LOGO<br>CHILCA
+                </div>
+            </div>
+
+            <div class="document-title">
+                CONTRATO DE SUMINISTRO DE<br>
+                SERVICIOS DE SANEAMIENTO
+            </div>
+
+            <div class="page-number">14</div>
+        </div>
+
+        <table>
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">
+                        Contrato de suministro de servicios de saneamiento
+                    </span>
+                </td>
+                <td width="12%">
+                    <span class="field-title">N°</span>
+                </td>
+                <td width="15%" class="center bold">0000334</td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Lugar</span>
+                    <div class="field-value">
+                        AA.HH. CALLE MAR DE PLATA Mz Q Lt 14
+                    </div>
+                </td>
+
+                <td>
+                    <span class="field-title">Fecha</span>
+                    <div class="field-value">17/03/2026</div>
+                </td>
+
+                <td colspan="2">
+                    <span class="field-title">Prestador</span>
+                    <div class="field-value">
+                        OFICINA MUNICIPAL DE ADMINISTRACIÓN DEL AGUA
+                        DE LA MUNICIPALIDAD DISTRITAL DE CHILCA
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5" class="section-title">
+                    I. DATOS DE (EL/LA) TITULAR DE LA CONEXIÓN DOMICILIARIA
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3">
+                    <span class="field-title">
+                        Apellidos y nombres/Denominación o razón social
+                    </span>
+                    {{ customer.full_name|upper }}
+                </td>
+
+                <td colspan="2">
+                    <span class="field-title">
+                        Documento de identidad
+                    </span>
+                    {{ customer.number|default:"" }}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5">
+                    <span class="field-title">Domicilio</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Calle / Dirección</span>
+                    {{ customer.calle.via.name|default:"" }}
+                    {{ customer.calle.name|default:"" }}
+                </td>
+
+                <td>
+                    <span class="field-title">N°</span>
+                    {{ customer.nro|default:"" }}
+                </td>
+
+                <td>
+                    <span class="field-title">Manzana</span>
+                    {{ customer.mz|default:"" }}
+                </td>
+
+                <td>
+                    <span class="field-title">Lote</span>
+                    {{ customer.lote|default:"" }}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Provincia</span>
+                    {{ customer.provincia|default:"" }}
+                </td>
+
+                <td>
+                    <span class="field-title">Distrito</span>
+                    {{ customer.distrito|default:"" }}
+                </td>
+
+                <td colspan="2">
+                    <span class="field-title">Referencia</span>
+                    {{ customer.reference_address|default:"" }}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3">
+                    <span class="field-title">Teléfono</span>
+                    {{ customer.phone|default:"" }}
+                </td>
+
+                <td colspan="2">
+                    <span class="field-title">Número de suministro</span>
+                    {{ customer.supply_number|default:"" }}
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5" class="section-title">
+                    II. DATOS DEL REPRESENTANTE
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3">
+                    <span class="field-title">Apellidos y nombres</span>
+                    CORDOVA CALLE CARLOS ALBERTO
+                </td>
+                <td colspan="2">
+                    <span class="field-title">
+                        N° de documento de identidad (DNI/CE/Otro)
+                    </span>
+                    N°46195715
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5">
+                    <span class="field-title">Domicilio</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">(Av/Calle/Jr/Psj/Aahh)</span>
+                    AA.HH. CALLE MAR DE PLATA Mz Q Lt 14
+                </td>
+                <td>
+                    <span class="field-title">N°/Dpto/Int</span>
+                </td>
+                <td>
+                    <span class="field-title">Urbanización</span>
+                    AA.HH. SAN JOSE
+                </td>
+                <td>
+                    <span class="field-title">Distrito</span>
+                    CHILCA
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Provincia</span>
+                    CAÑETE
+                </td>
+                <td>
+                    <span class="field-title">Departamento</span>
+                    LIMA
+                </td>
+                <td colspan="2">
+                    <span class="field-title">Referencia de su domicilio</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5">
+                    <span class="field-title">
+                        Poder inscrito en partida registral N° (De corresponder)
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3">
+                    <span class="field-title">Otros datos</span>
+                    <br>
+                    <span class="field-title">Teléfono/Celular (Opcional)</span>
+                    946169791
+                </td>
+                <td colspan="2">
+                    <span class="field-title">Correo electrónico (Opcional)</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5" class="section-title">
+                    III. DATOS DE LA CONEXIÓN DOMICILIARIA
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">
+                        Lugar de instalación (Av/Calle/Jr/Psj/Aahh)
+                    </span>
+                    CORDOVA CALLE CARLOS ALBERTO
+                </td>
+                <td>
+                    <span class="field-title">N°/Dpto/Int</span>
+                </td>
+                <td>
+                    <span class="field-title">Urbanización</span>
+                    AA.HH. SAN JOSE
+                </td>
+                <td>
+                    <span class="field-title">Distrito</span>
+                    CHILCA
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Provincia</span>
+                    CAÑETE
+                </td>
+                <td>
+                    <span class="field-title">Departamento</span>
+                    LIMA
+                </td>
+                <td colspan="2">
+                    <span class="field-title">Referencia de su domicilio</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5" class="section-title">
+                    IV. SERVICIO DE SANEAMIENTO CONTRATADO/S
+                </td>
+            </tr>
+
+            <tr>
+                <td class="check">X</td>
+                <td colspan="2">SERVICIO DE AGUA POTABLE</td>
+                <td class="check">X</td>
+                <td>CONEXIÓN DOMICILIARIA</td>
+            </tr>
+
+            <tr>
+                <td class="check">X</td>
+                <td colspan="2">SERVICIO DE ALCANTARILLADO SANITARIO</td>
+                <td class="check"></td>
+                <td>PILETA PÚBLICA</td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Clase de la unidad de uso</span>
+                    RESIDENCIAL
+                </td>
+                <td>
+                    <span class="field-title">Número de unidades</span>
+                    1
+                </td>
+                <td colspan="2">
+                    <span class="field-title">
+                        Existencia de puntos de agua y/o desagüe
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="check">X</td>
+                <td colspan="2">NO RESIDENCIAL</td>
+                <td colspan="2"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Condición del servicio</span>
+                    TEMPORAL
+                </td>
+                <td>
+                    <span class="field-title">Número de meses</span>
+                </td>
+                <td colspan="2"></td>
+            </tr>
+
+            <tr>
+                <td class="check">X</td>
+                <td colspan="2">PERMANENTE</td>
+                <td colspan="2"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">Diámetro de la conexión</span>
+                    MENOR A 15mm
+                </td>
+                <td>
+                    <span class="field-title">Menor o igual a 15mm</span>
+                </td>
+                <td colspan="2"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">N° suministro</span>
+                    94768
+                </td>
+                <td colspan="3">
+                    <span class="field-title">N° medidor</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5">
+                    <span class="field-title">
+                        Fecha de emisión de facturaciones:
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="field-title">
+                        Forma de pago de la instalación de la conexión domiciliaria
+                    </span>
+                    CONTADO
+                </td>
+                <td colspan="3">
+                    <span class="field-title">Monto</span>
+                    S/.1,689.83
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">CUOTAS</td>
+                <td>
+                    <span class="field-title">Plazo meses</span>
+                </td>
+                <td>
+                    <span class="field-title">N° cuotas</span>
+                </td>
+                <td>
+                    <span class="field-title">Interés %</span>
+                    0%
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="5">
+                    <span class="field-title">
+                        Autorización del titular de la conexión
+                    </span>
+                    Solicito que las comunicaciones se realicen a través de la
+                    dirección de correo electrónico consignado, para lo cual
+                    brindo mi autorización expresa.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="check">X</td>
+                <td colspan="4">SI</td>
+            </tr>
+
+            <tr>
+                <td class="check"></td>
+                <td colspan="4">NO</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- =====================================================
+     PAGINA 2: CONDICIONES GENERALES Y CLAUSULAS
+===================================================== -->
+
+    <div class="page">
+
+        <div class="header">
+            <div class="logo">CHILCA</div>
+            <div class="document-title">
+                CONTRATO DE SUMINISTRO DE<br>
+                SERVICIOS DE SANEAMIENTO
+            </div>
+            <div class="page-number">14</div>
+        </div>
+
+        <table class="clause-table">
+
+            <tr>
+                <td colspan="2" class="center bold">
+                    CONTRATO DE SUMINISTRO DE SERVICIOS DE SANEAMIENTO
+                    <br>
+                    (Condiciones generales)
+                </td>
+            </tr>
+
+            <tr>
+                <td width="50%">
+                    <div class="clause">
+                        <strong>Cláusula primera. Antecedentes</strong>
+
+                        <p>
+                            Conste por el presente documento el CONTRATO DE
+                            SUMINISTRO DEL/LOS SERVICIOS DE SANEAMIENTO
+                            contratado/s (en adelante, EL SERVICIO DE SANEAMIENTO)
+                            que celebran de una parte EL PRESTADOR y de otra parte
+                            EL/LA TITULAR DE LA CONEXIÓN DOMICILIARIA, conforme a
+                            los términos previstos en la Hoja Única de Datos.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>Cláusula segunda. Objeto</strong>
+
+                        <p>
+                            Por el presente CONTRATO DE SUMINISTRO, el PRESTADOR
+                            se obliga a prestar el SERVICIO DE SANEAMIENTO
+                            solicitado por EL/LA TITULAR DE LA CONEXIÓN
+                            DOMICILIARIA, conforme a las condiciones de calidad
+                            establecidas en el Reglamento de Calidad de
+                            Prestación de los Servicios de Saneamiento en las
+                            Pequeñas Ciudades, aprobado por la Resolución de
+                            Consejo Directivo N°029-2020-SUNASS-CD (en adelante,
+                            REGLAMENTO DE CALIDAD EN LAS PEQUEÑAS CIUDADES) en la
+                            normativa vigente aplicable y en concordancia con el
+                            CERTIFICADO DE FACTIBILIDAD que forma parte integrante
+                            del presente CONTRATO DE SUMINISTRO.
+                        </p>
+
+                        <p>
+                            Por su parte, EL/LA TITULAR DE LA CONEXIÓN
+                            DOMICILIARIA se obliga a efectuar el pago por el
+                            SERVICIO DE SANEAMIENTO prestado y otros conceptos
+                            que se incluyan en el comprobante de pago, en la fecha
+                            pactada y conforme a las condiciones establecidas en
+                            el presente CONTRATO DE SUMINISTRO.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>Cláusula tercera. Comprobante de pago</strong>
+
+                        <p>
+                            EL PRESTADOR hará entrega del comprobante de pago
+                            en su oficina comercial, en el domicilio de EL/LA
+                            TITULAR DE LA CONEXIÓN DOMICILIARIA, con una
+                            anticipación no menor de 10 días antes de la fecha
+                            de su vencimiento.
+                        </p>
+
+                        <p>
+                            La falta de entrega del comprobante de pago no
+                            suspende la obligación de pago de EL/LA TITULAR
+                            DE LA CONEXIÓN DOMICILIARIA por la prestación del
+                            SERVICIO DE SANEAMIENTO en las fechas establecidas
+                            previamente por EL PRESTADOR y conocidas por
+                            EL/LA TITULAR DE LA CONEXIÓN DOMICILIARIA.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>
+                            Cláusula cuarta. Consecuencias por la falta de pago
+                            del servicio de saneamiento
+                        </strong>
+
+                        <p>
+                            EL PRESTADOR puede cobrar el interés moratorio a
+                            partir del día siguiente del plazo de vencimiento
+                            del comprobante de pago. Dicho interés no puede
+                            exceder a la tasa máxima correspondiente fijada por
+                            el Banco Central de Reserva del Perú.
+                        </p>
+
+                        <p>
+                            EL PRESTADOR tiene el derecho de iniciar las
+                            acciones administrativas, legales y judiciales que
+                            sean necesarias para la cobranza de los montos
+                            adeudados, asumiendo EL/LA TITULAR DE LA CONEXIÓN
+                            DOMICILIARIA los gastos y costos que se originen
+                            de dichas acciones.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>
+                            Cláusula quinta. Modificación de las condiciones
+                            de prestación del/los servicio/s de saneamiento
+                        </strong>
+
+                        <p>
+                            En caso el/la PRESTADOR cambie de denominación
+                            social o transfiera sus responsabilidades en la
+                            prestación de los servicios, debe comunicar a
+                            EL/LA TITULAR DE LA CONEXIÓN DOMICILIARIA en un
+                            plazo máximo de quince días hábiles.
+                        </p>
+
+                        <p>
+                            EL/LA TITULAR DE LA CONEXIÓN DOMICILIARIA deberá
+                            comunicar al PRESTADOR lo siguiente:
+                            (i) el cambio de titular de la conexión domiciliaria,
+                            debiendo adjuntar los documentos señalados en la
+                            normativa vigente; (ii) la modificación de la
+                            categoría o clase de unidad de uso.
+                        </p>
+
+                        <p>
+                            La modificación al contenido del CONTRATO DE
+                            SUMINISTRO surte efectos a partir del ciclo de
+                            facturación siguiente a la fecha de comunicación.
+                        </p>
+                    </div>
+                </td>
+
+                <td width="50%">
+
+                    <div class="clause">
+                        <strong>
+                            Cláusula sexta. Responsabilidad por infraestructura
+                            y bienes instalados
+                        </strong>
+
+                        <p>EL PRESTADOR es responsable:</p>
+
+                        <ol class="list">
+                            <li>
+                                La infraestructura y los demás bienes
+                                instalados para la prestación del servicio
+                                de saneamiento hasta la Conexión Domiciliaria
+                                de Agua Potable, Alcantarillado Sanitario o
+                                ambos, los cuales forman parte de la red
+                                pública.
+                            </li>
+                            <li>
+                                La operatividad y mantenimiento de la
+                                infraestructura que va desde la fuente de
+                                agua hasta la Conexión Domiciliaria de Agua
+                                Potable inclusive en caso el medidor se
+                                encuentre al interior del predio.
+                            </li>
+                            <li>
+                                La operatividad y mantenimiento del tramo
+                                de la tubería ubicado al interior del predio
+                                hasta la caja portamedidor.
+                            </li>
+                            <li>
+                                En los casos de Conjuntos Habitacionales o
+                                de propiedad de conjuntos o las troncales
+                                ubicados al interior del predio hasta la caja
+                                portamedidor, según lo establecido por el
+                                artículo 32 de la norma técnica A.020 del
+                                Reglamento Nacional de Edificaciones vigente.
+                            </li>
+                        </ol>
+
+                        <p>
+                            El Usuario del SERVICIO DE SANEAMIENTO es responsable
+                            del cuidado y conservación de las instalaciones
+                            ubicadas dentro del predio.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>
+                            Cláusula séptima. Cierre simple de los servicios
+                        </strong>
+
+                        <p>
+                            EL PRESTADOR puede cerrar los servicios, sin
+                            necesidad de previo aviso ni intervención de
+                            autoridad alguna, en caso de incumplimiento en el
+                            pago de:
+                        </p>
+
+                        <ol class="list" type="i">
+                            <li>
+                                Dos facturaciones mensuales vencidas dentro
+                                de un año calendario.
+                            </li>
+                            <li>
+                                Una facturación de crédito vencida derivada
+                                de convenio de pago correspondiente, salvo
+                                disposición distinta establecida en dicho
+                                convenio.
+                            </li>
+                        </ol>
+
+                        <p>
+                            Adicionalmente, EL PRESTADOR puede cerrar el
+                            SERVICIO DE SANEAMIENTO, levantar la CONEXIÓN
+                            DOMICILIARIA, a solicitud de parte o por iniciativa
+                            propia conforme a lo regulado en el Capítulo VI
+                            del REGLAMENTO DE CALIDAD EN LAS PEQUEÑAS CIUDADES.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>
+                            Cláusula octava. Terminación del contrato de suministro
+                        </strong>
+
+                        <p>
+                            El CONTRATO DE SUMINISTRO se resuelve como consecuencia:
+                        </p>
+
+                        <ol class="list" type="i">
+                            <li>
+                                La solicitud de EL/LA TITULAR DE LA CONEXIÓN
+                                DOMICILIARIA formalizada por medio escrito,
+                                la misma que es presentada con una
+                                anticipación de por lo menos 30 días
+                                calendario.
+                            </li>
+                            <li>
+                                A iniciativa del PRESTADOR, conforme a lo
+                                regulado en el Capítulo VI del REGLAMENTO
+                                DE CALIDAD EN LAS PEQUEÑAS CIUDADES.
+                            </li>
+                            <li>
+                                Como consecuencia de la integración del
+                                Prestador de Servicios.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="clause">
+                        <strong>Cláusula novena. Otras obligaciones</strong>
+
+                        <p>
+                            Las partes asumen las consecuencias de incumplir
+                            las obligaciones y prohibiciones previstas en el
+                            REGLAMENTO DE CALIDAD EN LAS PEQUEÑAS CIUDADES,
+                            otras normas que emita la SUNASS y las normas
+                            sectoriales vigentes. Todo lo no contenido en el
+                            presente CONTRATO DE SUMINISTRO se regula por la
+                            normativa vigente aplicable.
+                        </p>
+                    </div>
+
+                    <div class="clause">
+                        <strong>Cláusula décima. Jurisdicción</strong>
+
+                        <p>
+                            Para todo lo relacionado con el presente CONTRATO
+                            DE SUMINISTRO, las partes renuncian al fuero de
+                            sus domicilios y se someten a la jurisdicción de
+                            los jueces y tribunales de la ciudad de Chilca,
+                            señalando como su domicilio el previsto en la
+                            Hoja Única de Datos del presente CONTRATO DE
+                            SUMINISTRO, donde se efectuarán todas las
+                            notificaciones judiciales o extrajudiciales.
+                            Cualquier variación de domicilio deberá comunicarse
+                            por escrito cuando menos 15 días de anticipación.
+                        </p>
+                    </div>
+
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="date-signature">
+            En la ciudad de Chilca el día 17 en el mes de MARZO del año 2026
+        </div>
+
+        <table>
+            <tr>
+                <td width="50%" class="signature-area">
+                    <div class="signature-line">EL PRESTADOR</div>
+                </td>
+
+                <td width="50%" class="signature-area">
+                    <div class="signature-line">
+                        EL/LA TITULAR DE LA CONEXIÓN DOMICILIARIA
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- =====================================================
+     PAGINA 3: DERECHOS Y OBLIGACIONES
+===================================================== -->
+
+    <div class="page page-three">
+
+        <div class="header">
+            <div class="logo">CHILCA</div>
+
+            <div class="document-title">
+                CONTRATO DE SUMINISTRO DE<br>
+                SERVICIOS DE SANEAMIENTO
+            </div>
+
+            <div class="page-number">15</div>
+        </div>
+
+        <table>
+
+            <tr>
+                <td colspan="2" class="center bold">
+                    Los derechos, obligaciones y prohibiciones del Titular
+                    de la Conexión Domiciliaria se encuentran establecidos
+                    en los artículos 120 y 122 del Reglamento de la Ley
+                    Marco, respectivamente, los cuales son los siguientes:
+                </td>
+            </tr>
+
+            <tr>
+                <td width="50%" class="obligations-title">
+                    Obligaciones y Prohibiciones
+                </td>
+
+                <td width="50%" class="obligations-title">
+                    Derechos
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <strong>Obligaciones</strong>
+
+                    <ol class="list">
+                        <li>
+                            Celebrar con el Prestador de los Servicios
+                            el Contrato de Suministro.
+                        </li>
+                        <li>
+                            Pagar oportunamente la tarifa por los
+                            Servicios de Saneamiento prestados, de
+                            acuerdo a la normativa de la materia.
+                        </li>
+                        <li>
+                            Hacer uso adecuado de los Servicios de
+                            Saneamiento, sin dañar la infraestructura
+                            correspondiente.
+                        </li>
+                        <li>
+                            Permitir la instalación de medidores,
+                            su lectura, reemplazo o retiro, en caso
+                            corresponda.
+                        </li>
+                        <li>
+                            Poner en conocimiento del Prestador de
+                            Servicios las averías o perturbaciones
+                            que pudieran afectar el servicio.
+                        </li>
+                        <li>
+                            Comunicar al Prestador de Servicios sobre
+                            cualquier cambio de uso del predio o
+                            variación en el número o clase de unidades
+                            de uso atendidas por la Conexión Domiciliaria.
+                        </li>
+                        <li>
+                            Utilizar el agua suministrada y el servicio
+                            de alcantarillado sanitario para los fines
+                            contratados.
+                        </li>
+                        <li>
+                            Seguir las instrucciones del Prestador
+                            sobre el uso de los servicios en situaciones
+                            de emergencia.
+                        </li>
+                        <li>
+                            Asumir el costo del medidor de consumo,
+                            cuando corresponda, según lo establecido
+                            en las normas sectoriales y las que
+                            establezca la SUNASS.
+                        </li>
+                        <li>
+                            Proteger la infraestructura sanitaria interna.
+                        </li>
+                        <li>
+                            Cumplir con las disposiciones del Reglamento
+                            de Calidad de la Prestación de Servicios de
+                            Saneamiento en el ámbito de Pequeñas Ciudades
+                            y en el Contrato de Suministro.
+                        </li>
+                        <li>
+                            Otras que señale la normativa vigente.
+                        </li>
+                    </ol>
+
+                    <strong>Prohibiciones</strong>
+
+                    <ol class="list">
+                        <li>Vender agua potable.</li>
+                        <li>
+                            Manipular las redes exteriores de agua
+                            potable y alcantarillado sanitario.
+                        </li>
+                        <li>
+                            Manipular la caja de la Conexión Domiciliaria
+                            de Agua Potable, el medidor y la caja de
+                            registro de la Conexión Domiciliaria de
+                            Alcantarillado Sanitario.
+                        </li>
+                        <li>
+                            Impedir las inspecciones que realice el
+                            Prestador de Servicios sobre la infraestructura
+                            de saneamiento.
+                        </li>
+                        <li>
+                            Conectarse clandestinamente a las redes del
+                            servicio o a las redes que no han sido
+                            previstas para distribución, o emplear
+                            cualquier mecanismo que extraiga directamente
+                            agua de las redes de distribución.
+                        </li>
+                        <li>
+                            Hacer derivaciones o comunicaciones de las
+                            tuberías de un inmueble a otro.
+                        </li>
+                        <li>
+                            Rehabilitar el servicio suspendido por el
+                            Prestador de Servicios.
+                        </li>
+                        <li>
+                            Arrojar en las redes de alcantarillado
+                            sanitario elementos que contravengan las
+                            normas de calidad de los afluentes.
+                        </li>
+                        <li>
+                            Obstruir, interrumpir o destruir tuberías
+                            o instalaciones comunes de agua y
+                            alcantarillado sanitario al interior o
+                            exterior de la Conexión Domiciliaria.
+                        </li>
+                        <li>Otras que establezca la normativa sectorial.</li>
+                    </ol>
+                </td>
+
+                <td>
+                    <strong>Derechos</strong>
+
+                    <ol class="list">
+                        <li>
+                            Acceder a la prestación de servicios de
+                            saneamiento en las condiciones establecidas
+                            en el Reglamento de Calidad de Pequeñas Ciudades.
+                        </li>
+                        <li>
+                            Recibir aviso oportuno de las interrupciones
+                            del servicio, así como de las precauciones
+                            que deben tomarse en los casos de emergencia,
+                            caso fortuito o de fuerza mayor, a través
+                            de los medios de comunicación idóneos para
+                            cada localidad.
+                        </li>
+                        <li>
+                            Recibir información de manera permanente
+                            sobre la normativa relacionada con los
+                            servicios de saneamiento, la regulación
+                            económica y otros que afecten o perjudiquen
+                            sus derechos o la calidad del servicio que
+                            recibe.
+                        </li>
+                        <li>
+                            Recibir información detallada sobre las
+                            condiciones que recibe el servicio a fin
+                            de permitir el ejercicio de sus derechos
+                            como usuario.
+                        </li>
+                        <li>
+                            Presentar reclamos ante la autoridad
+                            competente sobre la prestación de los
+                            servicios brindados, sin estar obligado
+                            al pago previo del recibo, cuando dichos
+                            reclamos tengan relación directa con el
+                            monto reclamado.
+                        </li>
+                        <li>
+                            Recibir compensación económica como
+                            indemnización por daños y perjuicios que
+                            pudieran ocasionar los prestadores de
+                            servicios a su propiedad por negligencia
+                            comprobada del prestador, de acuerdo con
+                            la normativa de la materia.
+                        </li>
+                        <li>
+                            Percibir los montos correspondientes a
+                            las Contribuciones Reembolsables que hubieran
+                            realizado de acuerdo a lo establecido en
+                            el Subcapítulo VII del Capítulo III del
+                            Título III del presente reglamento.
+                        </li>
+                        <li>
+                            Acceder al expediente de reclamo y a los
+                            documentos sobre la conexión que obran en
+                            el poder del prestador de servicios de
+                            saneamiento. Así como solicitar copia de
+                            dichos documentos, previo pago de la tasa
+                            establecida.
+                        </li>
+                        <li>
+                            Otros que establezca el TUO de la Ley Marco,
+                            su reglamento, las normas sectoriales y
+                            las normas regulatorias, así como los
+                            derechos que establezca el Código de
+                            Protección y Defensa del Consumidor,
+                            en cuanto corresponda.
+                        </li>
+                    </ol>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <strong>
+                        El prestador de servicios debe cumplir con las
+                        obligaciones contenidas en el párrafo 46.1 del
+                        artículo 46 del TUO de la Ley Marco, entre las
+                        cuales se detallan las siguientes:
+                    </strong>
+
+                    <ol class="list">
+                        <li>
+                            Proveer a los usuarios de saneamiento, en
+                            condiciones de calidad y a costo razonable,
+                            de acuerdo a lo establecido en el TUO de la
+                            Ley Marco y su reglamento.
+                        </li>
+                        <li>
+                            Informar con periodicidad a los usuarios
+                            y a las autoridades que correspondan,
+                            sobre las características de los servicios
+                            contratados, los planes y obras, así como
+                            sobre las variaciones en las condiciones
+                            de prestación de los servicios.
+                        </li>
+                        <li>
+                            Celebrar con el titular el contrato de
+                            suministro.
+                        </li>
+                        <li>
+                            Disponer de los medios físicos, electrónicos
+                            o telemáticos para que los usuarios puedan
+                            manifestar sus inquietudes y obtener
+                            información sobre las condiciones del
+                            servicio o las variaciones de los mismos,
+                            así como sobre las facturas o cobros de
+                            los servicios prestados.
+                        </li>
+                        <li>
+                            Informar a los usuarios, por los medios
+                            de amplia difusión local, sobre los
+                            conceptos tarifarios de los servicios
+                            que prestan y las variaciones de los mismos,
+                            con antelación a que estos se produzcan,
+                            así como brindar información permanente
+                            orientada a la adecuada valoración de los
+                            servicios de saneamiento.
+                        </li>
+                        <li>
+                            Operar y mantener las instalaciones y
+                            equipos en condiciones adecuadas para
+                            prestar los servicios de saneamiento.
+                        </li>
+                        <li>
+                            Brindar a la SUNASS las facilidades que
+                            requiera para efectuar las inspecciones
+                            correspondientes en los sistemas de
+                            servicios de saneamiento o en las
+                            instalaciones del prestador de servicios.
+                        </li>
+                        <li>
+                            Otras obligaciones consideradas en el TUO
+                            de la Ley Marco, su reglamento, las normas
+                            que emita la SUNASS y normas sectoriales.
+                        </li>
+                    </ol>
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
