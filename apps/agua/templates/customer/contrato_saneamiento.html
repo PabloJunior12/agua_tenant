@@ -257,13 +257,14 @@
                 <td colspan="2">
                     <span class="field-title">Lugar</span>
                     <div class="field-value">
-                        AA.HH. CALLE MAR DE PLATA Mz Q Lt 14
+                        {{customer.address}}
                     </div>
                 </td>
 
                 <td>
-                    <span class="field-title">Fecha</span>
-                    <div class="field-value">17/03/2026</div>
+                    <div class="field-value">
+                        {{ customer.date_of_record|date:"d/m/Y"|default_if_none:"-" }}
+                    </div>
                 </td>
 
                 <td colspan="2">
@@ -306,8 +307,7 @@
             <tr>
                 <td colspan="2">
                     <span class="field-title">Calle / Dirección</span>
-                    {{ customer.calle.via.name|default:"" }}
-                    {{ customer.calle.name|default:"" }}
+                    {{customer.address}}
                 </td>
 
                 <td>
@@ -316,30 +316,27 @@
                 </td>
 
                 <td>
-                    <span class="field-title">Manzana</span>
-                    {{ customer.mz|default:"" }}
+                    <span class="field-title">URBANIZACIÓN</span>
+                    {{ customer.zona.name|default:"" }}
                 </td>
 
-                <td>
-                    <span class="field-title">Lote</span>
-                    {{ customer.lote|default:"" }}
-                </td>
+         
             </tr>
 
             <tr>
                 <td colspan="2">
-                    <span class="field-title">Provincia</span>
-                    {{ customer.provincia|default:"" }}
+                    <span class="field-title">DEPARTAMENTO</span>
+                    LIMA
                 </td>
 
                 <td>
                     <span class="field-title">Distrito</span>
-                    {{ customer.distrito|default:"" }}
+                    CAÑETE
                 </td>
 
                 <td colspan="2">
-                    <span class="field-title">Referencia</span>
-                    {{ customer.reference_address|default:"" }}
+                    <span class="field-title">Distrito</span>
+                    CHILCA
                 </td>
             </tr>
 
@@ -351,7 +348,7 @@
 
                 <td colspan="2">
                     <span class="field-title">Número de suministro</span>
-                    {{ customer.supply_number|default:"" }}
+                    {{ customer.code|default:"" }}
                 </td>
             </tr>
 
@@ -364,13 +361,13 @@
             <tr>
                 <td colspan="3">
                     <span class="field-title">Apellidos y nombres</span>
-                    CORDOVA CALLE CARLOS ALBERTO
+                     {{ customer.full_name|upper }}
                 </td>
                 <td colspan="2">
                     <span class="field-title">
                         N° de documento de identidad (DNI/CE/Otro)
                     </span>
-                    N°46195715
+                     {{ customer.number|default:"" }}
                 </td>
             </tr>
 
@@ -383,32 +380,31 @@
             <tr>
                 <td colspan="2">
                     <span class="field-title">(Av/Calle/Jr/Psj/Aahh)</span>
-                    AA.HH. CALLE MAR DE PLATA Mz Q Lt 14
+                    {{customer.address}}
                 </td>
                 <td>
                     <span class="field-title">N°/Dpto/Int</span>
                 </td>
                 <td>
                     <span class="field-title">Urbanización</span>
-                    AA.HH. SAN JOSE
-                </td>
-                <td>
-                    <span class="field-title">Distrito</span>
-                    CHILCA
+                    {{ customer.zona.name|default:"" }}
                 </td>
             </tr>
 
             <tr>
                 <td colspan="2">
-                    <span class="field-title">Provincia</span>
-                    CAÑETE
-                </td>
-                <td>
-                    <span class="field-title">Departamento</span>
+                    <span class="field-title">DEPARTAMENTO</span>
                     LIMA
                 </td>
+
+                <td>
+                    <span class="field-title">Distrito</span>
+                    CAÑETE
+                </td>
+
                 <td colspan="2">
-                    <span class="field-title">Referencia de su domicilio</span>
+                    <span class="field-title">Distrito</span>
+                    CHILCA
                 </td>
             </tr>
 
@@ -425,7 +421,7 @@
                     <span class="field-title">Otros datos</span>
                     <br>
                     <span class="field-title">Teléfono/Celular (Opcional)</span>
-                    946169791
+                    {{ customer.phone|default:"" }}
                 </td>
                 <td colspan="2">
                     <span class="field-title">Correo electrónico (Opcional)</span>
@@ -443,32 +439,31 @@
                     <span class="field-title">
                         Lugar de instalación (Av/Calle/Jr/Psj/Aahh)
                     </span>
-                    CORDOVA CALLE CARLOS ALBERTO
+                    {{customer.address}}
                 </td>
                 <td>
                     <span class="field-title">N°/Dpto/Int</span>
                 </td>
                 <td>
                     <span class="field-title">Urbanización</span>
-                    AA.HH. SAN JOSE
-                </td>
-                <td>
-                    <span class="field-title">Distrito</span>
-                    CHILCA
+                    {{ customer.zona.name|default:"" }}
                 </td>
             </tr>
 
             <tr>
                 <td colspan="2">
-                    <span class="field-title">Provincia</span>
-                    CAÑETE
-                </td>
-                <td>
-                    <span class="field-title">Departamento</span>
+                    <span class="field-title">DEPARTAMENTO</span>
                     LIMA
                 </td>
+
+                <td>
+                    <span class="field-title">Distrito</span>
+                    CAÑETE
+                </td>
+
                 <td colspan="2">
-                    <span class="field-title">Referencia de su domicilio</span>
+                    <span class="field-title">Distrito</span>
+                    CHILCA
                 </td>
             </tr>
 
@@ -545,7 +540,7 @@
             <tr>
                 <td colspan="2">
                     <span class="field-title">N° suministro</span>
-                    94768
+                    {{ customer.code|default:"" }}
                 </td>
                 <td colspan="3">
                     <span class="field-title">N° medidor</span>
@@ -569,7 +564,7 @@
                 </td>
                 <td colspan="3">
                     <span class="field-title">Monto</span>
-                    S/.1,689.83
+                    
                 </td>
             </tr>
 
