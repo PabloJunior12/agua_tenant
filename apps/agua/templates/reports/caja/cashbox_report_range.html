@@ -19,7 +19,7 @@
 
 <body>
     <h1>PAGOS DEL {{ start_date | date:"d-m-Y" }} AL {{ end_date | date:"d-m-Y" }} </h1>
-    <p><strong>Caja:</strong> {{ cashbox.id }} - {{ cashbox.user.username }}</p>
+    <p><strong>Caja:</strong> {{ cashbox.id }} - {{ cashbox.user.name }} {{cashbox.user.surname}}</p>
 
     <table>
         <thead>
