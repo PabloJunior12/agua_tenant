@@ -900,7 +900,7 @@
         </table>
 
         <div class="date-signature">
-            En la ciudad de Chilca el día 17 en el mes de MARZO del año 2026
+            En la ciudad de Chilca - {{ customer.date_of_record|date:"d/m/Y"|default_if_none:"-" }}
         </div>
 
         <table>
